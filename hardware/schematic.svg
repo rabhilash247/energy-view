@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="730" viewBox="0 0 680 730" role="img">
+  <title>HomeView hardware schematic</title>
+  <desc>Home A light controller wiring, the cloud link for Home A and Home B, and the EV station battery monitor with LCD.</desc>
+  <defs>
+    <style>
+      .th { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; fill: #2C2C2C; }
+      .t { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #2C2C2C; }
+      .ts { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #444444; }
+    </style>
+    <marker id="m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E24B4A"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#EF9F27"/></marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#378ADD"/></marker>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1D9E75"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#444444"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="730" fill="#FFFFFF"/>
+
+  <text class="th" x="40" y="34">Home A light controller (Home B uses pin D1, not D5)</text>
+
+  <rect x="40" y="70" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="115" y="94" text-anchor="middle">12V battery</text>
+  <text class="ts" x="115" y="112" text-anchor="middle">Home A case</text>
+
+  <rect x="220" y="70" width="140" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="290" y="94" text-anchor="middle">5 A fuse</text>
+  <text class="ts" x="290" y="112" text-anchor="middle">On the + wire</text>
+
+  <rect x="400" y="70" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="475" y="94" text-anchor="middle">Buck converter</text>
+  <text class="ts" x="475" y="112" text-anchor="middle">12V to 5V, 3 A</text>
+
+  <rect x="40" y="210" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="115" y="234" text-anchor="middle">12V LED light</text>
+  <text class="ts" x="115" y="252" text-anchor="middle">Home A light</text>
+
+  <rect x="220" y="210" width="140" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="290" y="234" text-anchor="middle">5V relay module</text>
+  <text class="ts" x="290" y="252" text-anchor="middle">Active LOW on D5</text>
+
+  <rect x="400" y="210" width="170" height="74" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="485" y="232" text-anchor="middle">ESP8266 (Home A)</text>
+  <text class="ts" x="485" y="250" text-anchor="middle">Polls cloud, drives relay</text>
+  <text class="ts" x="485" y="266" text-anchor="middle">Joins Home A WiFi</text>
+
+  <line x1="190" y1="98" x2="220" y2="98" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <line x1="360" y1="98" x2="400" y2="98" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <line x1="290" y1="126" x2="290" y2="210" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <line x1="420" y1="126" x2="420" y2="210" stroke="#EF9F27" stroke-width="2" marker-end="url(#m-orange)"/>
+  <line x1="460" y1="126" x2="460" y2="210" stroke="#444444" stroke-width="2" marker-end="url(#m-dark)"/>
+  <line x1="115" y1="126" x2="115" y2="210" stroke="#444444" stroke-width="2"/>
+  <line x1="220" y1="238" x2="190" y2="238" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <line x1="400" y1="228" x2="360" y2="228" stroke="#EF9F27" stroke-width="2" marker-end="url(#m-orange)"/>
+  <line x1="400" y1="244" x2="360" y2="244" stroke="#378ADD" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="400" y1="260" x2="360" y2="260" stroke="#444444" stroke-width="2" marker-end="url(#m-dark)"/>
+
+  <rect x="40" y="340" width="170" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="125" y="364" text-anchor="middle">HomeView app</text>
+  <text class="ts" x="125" y="382" text-anchor="middle">Light on/off switch</text>
+
+  <rect x="260" y="340" width="200" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="360" y="364" text-anchor="middle">Supabase cloud</text>
+  <text class="ts" x="360" y="382" text-anchor="middle">appliances + esp-device</text>
+
+  <rect x="500" y="340" width="140" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="570" y="364" text-anchor="middle">ESP8266 (Home B)</text>
+  <text class="ts" x="570" y="382" text-anchor="middle">Home B WiFi</text>
+
+  <line x1="420" y1="284" x2="420" y2="340" stroke="#1D9E75" stroke-width="2" marker-end="url(#m-teal)"/>
+  <line x1="440" y1="340" x2="440" y2="284" stroke="#1D9E75" stroke-width="2" marker-end="url(#m-teal)"/>
+  <line x1="210" y1="368" x2="260" y2="368" stroke="#1D9E75" stroke-width="2" marker-end="url(#m-teal)"/>
+  <line x1="500" y1="368" x2="460" y2="368" stroke="#1D9E75" stroke-width="2" marker-end="url(#m-teal)"/>
+
+  <text class="ts" x="40" y="312">Home B repeats this power block in its own case.</text>
+  <text class="ts" x="40" y="424">Each board joins its own home WiFi and calls Supabase with its own device token.</text>
+
+  <text class="th" x="40" y="478">EV charging station battery (case 3)</text>
+
+  <rect x="40" y="490" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="115" y="514" text-anchor="middle">12V battery</text>
+  <text class="ts" x="115" y="532" text-anchor="middle">EV case 3</text>
+
+  <rect x="230" y="490" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="305" y="514" text-anchor="middle">Buck converter</text>
+  <text class="ts" x="305" y="532" text-anchor="middle">12V to 5V</text>
+
+  <rect x="420" y="490" width="180" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="510" y="514" text-anchor="middle">ESP8266 (EV)</text>
+  <text class="ts" x="510" y="532" text-anchor="middle">Reads battery, drives LCD</text>
+
+  <rect x="230" y="600" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#878787" stroke-width="0.8"/>
+  <text class="th" x="305" y="624" text-anchor="middle">Voltage divider</text>
+  <text class="ts" x="305" y="642" text-anchor="middle">150k and 10k</text>
+
+  <rect x="420" y="600" width="180" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+  <text class="th" x="510" y="624" text-anchor="middle">16x2 LCD (battery %)</text>
+  <text class="ts" x="510" y="642" text-anchor="middle">I2C via level shifter</text>
+
+  <line x1="190" y1="518" x2="230" y2="518" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <line x1="380" y1="504" x2="420" y2="504" stroke="#EF9F27" stroke-width="2" marker-end="url(#m-orange)"/>
+  <path d="M80 546 V628 H230" fill="none" stroke="#E24B4A" stroke-width="2" marker-end="url(#m-red)"/>
+  <path d="M380 628 H400 V532 H420" fill="none" stroke="#378ADD" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="510" y1="546" x2="510" y2="600" stroke="#378ADD" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <line x1="40" y1="700" x2="66" y2="700" stroke="#E24B4A" stroke-width="2"/>
+  <text class="ts" x="74" y="704">+12V</text>
+  <line x1="150" y1="700" x2="176" y2="700" stroke="#EF9F27" stroke-width="2"/>
+  <text class="ts" x="184" y="704">+5V</text>
+  <line x1="240" y1="700" x2="266" y2="700" stroke="#378ADD" stroke-width="2"/>
+  <text class="ts" x="274" y="704">Signal or I2C</text>
+  <line x1="380" y1="700" x2="406" y2="700" stroke="#1D9E75" stroke-width="2"/>
+  <text class="ts" x="414" y="704">Cloud (HTTPS)</text>
+  <line x1="520" y1="700" x2="546" y2="700" stroke="#444444" stroke-width="2"/>
+  <text class="ts" x="554" y="704">GND (common)</text>
+</svg>

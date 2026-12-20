@@ -1,0 +1,27 @@
+{
+  "name": "homeview",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smart home energy dashboard with solar power sharing and ESP8266 light control",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rabhilash247/energy-view.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "lint": "npm --prefix web run lint",
+    "typecheck": "npm --prefix web run typecheck",
+    "test": "node scripts/run-tests.mjs",
+    "perf": "npm run perf:load && npm run perf:meter",
+    "perf:load": "node scripts/perf-dashboard.mjs",
+    "perf:meter": "node --import ./scripts/test-loader.mjs scripts/perf-meter.mjs",
+    "check-env": "node scripts/check-env.mjs",
+    "verify-go-live": "node scripts/verify-go-live.mjs"
+  }
+}
